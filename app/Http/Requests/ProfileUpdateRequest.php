@@ -15,7 +15,10 @@ class ProfileUpdateRequest extends FormRequest
      */
     public function rules(): array
     {
+        $emailChanges = $this->input('email') !== $this->user()->email;
+
         return [
+            'current_password' => $emailChanges ? ['bail', 'required', 'string', 'max:4096', 'current_password'] : ['exclude'],
             'name' => ['required', 'string', 'max:255'],
             'prenom' => ['required', 'string', 'max:255'],
             'email' => [

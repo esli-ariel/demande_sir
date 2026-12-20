@@ -31,6 +31,13 @@ return Application::configure(basePath: dirname(__DIR__))
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
         ]);
         $middleware->web(append: [\App\Http\Middleware\EnsureAccountIsActive::class]);
+        $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
+        // A password change closes the other sessions of the account.
+        $middleware->authenticateSessions();
+        // Set TRUSTED_PROXIES in the server environment when HTTPS ends on a proxy.
+        if ($proxies = env('TRUSTED_PROXIES')) {
+            $middleware->trustProxies(at: $proxies);
+        }
 
         /**
          * Alias de middleware

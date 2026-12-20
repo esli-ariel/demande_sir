@@ -21,6 +21,7 @@ test('profile information can be updated', function () {
             'name' => 'Test User',
             'prenom' => 'Test User',
             'email' => 'test@example.com',
+            'current_password' => 'password',
         ]);
 
     $response
@@ -85,4 +86,40 @@ test('correct password must be provided to delete account', function () {
         ->assertRedirect('/profile');
 
     $this->assertNotNull($user->fresh());
+});
+
+test('changing the email requires the current password', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->patch('/profile', ['name' => 'A', 'prenom' => 'B', 'email' => 'new@example.com'])
+        ->assertSessionHasErrors('current_password');
+
+    expect($user->fresh()->email)->toBe($user->email);
+});
+
+test('a password change closes the other sessions', function () {
+    $user = User::factory()->create();
+    $this->actingAs($user)->get('/profile')->assertOk();
+
+    $user->forceFill(['password' => 'another-password'])->save();
+    Auth::setUser($user->fresh());
+
+    $this->get('/profile')->assertRedirect('/login');
+});
+
+test('responses carry security headers', function () {
+    $this->get('/login')->assertHeader('X-Frame-Options', 'SAMEORIGIN')
+        ->assertHeader('X-Content-Type-Options', 'nosniff')
+        ->assertHeader('Content-Security-Policy');
+});
+
+test('changing your own password keeps the current session', function () {
+    $user = User::factory()->create();
+    $this->actingAs($user)->get('/profile')->assertOk();
+
+    $this->put('/password', ['current_password' => 'password', 'password' => 'new-password-123', 'password_confirmation' => 'new-password-123'])
+        ->assertSessionHasNoErrors();
+
+    $this->get('/profile')->assertOk();
 });

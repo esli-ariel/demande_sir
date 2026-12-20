@@ -53,6 +53,12 @@
             @endif
         </div>
 
+        <div>
+            <x-input-label for="email_current_password" value="Mot de passe actuel (obligatoire pour changer l’e-mail)" />
+            <x-text-input id="email_current_password" name="current_password" type="password" class="block w-full mt-1" autocomplete="current-password" />
+            <x-input-error class="mt-2" :messages="$errors->get('current_password')" />
+        </div>
+
         <div class="flex items-center gap-4">
             <x-primary-button>{{ __('Enregistrer') }}</x-primary-button>
 
