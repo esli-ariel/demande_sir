@@ -33,7 +33,7 @@
         </div>
         <aside>
             <section class="admin-panel"><div class="admin-panel-heading"><h2>Informations du dossier</h2></div><dl class="admin-detail-data"><div><dt>Demandeur</dt><dd>{{ $demande->user?->prenom }} {{ $demande->user?->name ?? $demande->nom }}</dd></div><div><dt>Création</dt><dd>{{ $demande->created_at?->format('d/m/Y') }}</dd></div>@foreach(['structure' => 'Structure', 'unite_concernee' => 'Unité concernée', 'repere' => 'Repère', 'fonction' => 'Fonction'] as $field => $label)<div><dt>{{ $label }}</dt><dd>{{ $demande->$field ?: '—' }}</dd></div>@endforeach<div><dt>Structures spécialisées</dt><dd>@forelse($demande->structuresSpecialisees as $structure)<span class="admin-badge">{{ $structure->nom }}</span>@empty Aucune @endforelse</dd></div></dl></section>
-            <section class="admin-panel admin-spaced"><div class="admin-panel-heading"><h2>Pièces jointes</h2><span class="admin-count">{{ $demande->piecesJointes->count() }}</span></div><div class="admin-file-list">@forelse($demande->piecesJointes as $piece)<div><a href="{{ asset('storage/'.$piece->chemin_fichier) }}" target="_blank" rel="noopener">{{ basename($piece->chemin_fichier) }} ↗</a></div>@empty<p>Aucune pièce jointe.</p>@endforelse</div></section>
+            <section class="admin-panel admin-spaced"><div class="admin-panel-heading"><h2>Pièces jointes</h2><span class="admin-count">{{ $demande->piecesJointes->count() }}</span></div><div class="admin-file-list">@forelse($demande->piecesJointes as $piece)<div><a href="{{ route('pieces.show', $piece) }}" target="_blank" rel="noopener">{{ basename($piece->chemin_fichier) }} ↗</a></div>@empty<p>Aucune pièce jointe.</p>@endforelse</div></section>
         </aside>
     </div>
 </div>

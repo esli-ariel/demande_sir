@@ -18,7 +18,7 @@ beforeEach(function () {
 });
 
 it('rejects malformed demand payloads before storing requests or files', function (string $field, mixed $value, ?string $error = null) {
-    Storage::fake('public');
+    Storage::fake('local');
     $payload=array_replace($this->payload,[$field=>$value]);
     $this->postJson(route('demandes.store'),$payload)->assertUnprocessable()->assertJsonValidationErrors($error ?? $field);
     expect(Demande::count())->toBe(0)->and(DB::table('demandes_pieces_jointes')->count())->toBe(0)->and(DB::table('notifications')->count())->toBe(0);
@@ -30,10 +30,10 @@ it('rejects malformed demand payloads before storing requests or files', functio
 ]);
 
 it('limits upload count and accepts real supported uploads only', function () {
-    Storage::fake('public');
+    Storage::fake('local');
     $files=array_map(fn($i)=>UploadedFile::fake()->create("file-$i.pdf",10,'application/pdf'),range(1,11));
     $this->postJson(route('demandes.store'),$this->payload+['pieces_jointes'=>$files])->assertUnprocessable()->assertJsonValidationErrors('pieces_jointes');
-    expect(Demande::count())->toBe(0)->and(Storage::disk('public')->allFiles())->toBe([]);
+    expect(Demande::count())->toBe(0)->and(Storage::disk('local')->allFiles())->toBe([]);
     $this->post(route('demandes.store'),$this->payload+['pieces_jointes'=>[UploadedFile::fake()->create('one.pdf',10,'application/pdf')]])->assertSessionHasNoErrors();
     expect(Demande::count())->toBe(1)->and(DB::table('demandes_pieces_jointes')->count())->toBe(1);
 });

@@ -9,6 +9,14 @@ use Illuminate\Support\Facades\Storage;
 
 class DemandePieceJointeController extends Controller
 {
+    public function show(DemandePieceJointe $piece)
+    {
+        \Illuminate\Support\Facades\Gate::authorize('view', $piece->demande);
+        abort_unless(Storage::disk('local')->exists($piece->chemin_fichier), 404);
+
+        return Storage::disk('local')->response($piece->chemin_fichier, null, ['X-Content-Type-Options' => 'nosniff']);
+    }
+
     public function destroy(DemandePieceJointe $piece)
     {
         // Vérifie si l’utilisateur est autorisé à supprimer
@@ -19,9 +27,7 @@ class DemandePieceJointeController extends Controller
         \Illuminate\Support\Facades\Gate::authorize('update', $piece->demande);
 
         // Supprimer le fichier physique
-        if (Storage::disk('public')->exists($piece->chemin_fichier)) {
-            Storage::disk('public')->delete($piece->chemin_fichier);
-        }
+        Storage::disk('local')->delete($piece->chemin_fichier);
 
         // Supprimer l’enregistrement en BD
         $piece->delete();

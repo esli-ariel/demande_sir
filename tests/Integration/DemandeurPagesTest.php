@@ -50,7 +50,7 @@ it('denies reading and changing another requesters request', function () {
 });
 
 it('creates an owned draft and attaches selected structures and every file', function () {
-    Storage::fake('public');
+    Storage::fake('local');
     $structureId = DB::table('structures_specialisees')->insertGetId(['nom' => 'Structure de test', 'created_at' => now(), 'updated_at' => now()]);
     $this->post(route('demandes.store'), $this->payload + ['structures_specialisees' => [$structureId], 'pieces_jointes' => [UploadedFile::fake()->create('a.pdf', 10, 'application/pdf'), UploadedFile::fake()->create('b.pdf', 10, 'application/pdf')]])->assertRedirect(route('demandes.index'))->assertSessionHasNoErrors();
     $demande = Demande::firstOrFail();
@@ -84,11 +84,11 @@ it('shows only owned receptions and lets the requester confirm and close their o
 });
 
 it('prevents removing an attachment after submission', function () {
-    Storage::fake('public');
+    Storage::fake('local');
     $demande = ($this->makeDemande)($this->requester, ['statut' => 'soumise']);
-    Storage::disk('public')->put('demandes/test.pdf', 'test');
+    Storage::disk('local')->put('demandes/test.pdf', 'test');
     $piece = DemandePieceJointe::create(['demande_id' => $demande->id, 'uploaded_by' => $this->requester->id, 'chemin_fichier' => 'demandes/test.pdf', 'type_document' => 'pdf']);
     $this->delete(route('pieces.destroy', $piece))->assertForbidden();
     expect($piece->fresh())->not->toBeNull();
-    Storage::disk('public')->assertExists('demandes/test.pdf');
+    Storage::disk('local')->assertExists('demandes/test.pdf');
 });

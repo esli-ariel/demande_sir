@@ -38,7 +38,7 @@ Statuts : **À préciser**, **À faire**, **En cours**, **Bloqué**, **À vérif
 | DMA-020 | Haute | Refaire le rôle réception | Terminé | Pages, droits, tests et revue visuelle vérifiés ; point de contrôle Git dédié |
 | DMA-021 | Normale | Visualiser l’avancement de chaque DMA | Terminé | Diagramme partagé, refus et étapes non requises couverts ; 53 tests réussis et rendu jour/nuit ordinateur/mobile vérifié ; publié dans `fe657f3` |
 | DMA-022 | Haute | Compléter les notifications du circuit DMA | Terminé | Destinataires, refus, clôture, filtres et lecture sécurisée vérifiés ; 60 tests réussis, 498 assertions ; publié dans `fe657f3` |
-| DMA-023 | Haute | Protéger le téléchargement des pièces jointes | À faire | Stockage privé et téléchargement soumis aux droits de consultation de la DMA ; reprise des fichiers existants et tests de non-régression |
+| DMA-023 | Haute | Protéger le téléchargement des pièces jointes | À vérifier | Stockage privé et téléchargement soumis aux droits de la DMA faits et testés (167 tests) ; restent les 8 fichiers manquants et le contrôle visuel |
 | DMA-024 | Haute | Préparer les règles debug et CORS de production | Terminé | Debug interdit hors local/testing, origines exactes sans joker, tests des réponses et prévols réussis ; configuration locale corrigée, validation sur serveur à faire lors du déploiement |
 | DMA-025 | Haute | Corriger les cinq avis de sécurité Axios | Terminé | Version unique 1.21.1 verrouillée, contrôle OSV/npm sans avis Axios, compilation et client Laravel vérifiés ; disponible en local |
 | DMA-026 | Haute | Corriger les autres dépendances signalées par npm | Terminé | Audit npm à zéro après mise à jour compatible et installation propre ; compilation réussie, Axios conservé en 1.21.1 |

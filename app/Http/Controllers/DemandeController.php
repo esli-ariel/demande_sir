@@ -130,7 +130,7 @@ class DemandeController extends Controller
     {
         foreach ($files as $file) {
             DemandePieceJointe::create([
-                'demande_id'=>$demande->id, 'chemin_fichier'=>$file->store('demandes', 'public'),
+                'demande_id'=>$demande->id, 'chemin_fichier'=>$file->store('demandes', 'local'),
                 'type_document'=>$file->extension(), 'uploaded_by'=>Auth::id(),
             ]);
         }
@@ -143,7 +143,9 @@ class DemandeController extends Controller
     {
         //
         $this->authorize('delete', $demande);
+        $paths = $demande->piecesJointes()->pluck('chemin_fichier')->all();
         $demande->delete();
+        \Illuminate\Support\Facades\Storage::disk('local')->delete($paths);
 
         return redirect()->route('demandes.index')
             ->with('success', 'Demande supprimée.');

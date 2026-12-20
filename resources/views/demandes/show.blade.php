@@ -62,7 +62,7 @@
                     <div class="p-2 bg-white border-t">
                         @php
                             $extension = strtolower($piece->type_document);
-                            $url = asset('storage/' . $piece->chemin_fichier);
+                            $url = route('pieces.show', $piece);
                         @endphp
 
                         @if(in_array($extension, ['jpg','jpeg','png','gif']))
@@ -72,9 +72,7 @@
                             {{-- 📄 Aperçu PDF avec iframe --}}
                             <iframe src="{{ $url }}" class="w-full h-64 border-0 rounded" allowfullscreen></iframe>
                         @elseif(in_array($extension, ['doc','docx']))
-                            {{-- 🧾 Affichage Word via Google Docs Viewer --}}
-                            <iframe src="https://docs.google.com/gview?url={{ urlencode($url) }}&embedded=true"
-                                    class="w-full h-64 border-0 rounded" allowfullscreen></iframe>
+                            <a href="{{ $url }}" class="block p-2 text-blue-600 underline">Télécharger le document Word</a>
                         @else
                             {{-- 🗂️ Fichiers non prévisualisables --}}
                             <p class="p-2 italic text-gray-500">

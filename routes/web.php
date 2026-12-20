@@ -29,6 +29,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     Route::resource('demandes', DemandeController::class);
+    Route::get('/pieces/{piece}', [DemandePieceJointeController::class, 'show'])->name('pieces.show');
     Route::delete('/pieces/{piece}', [DemandePieceJointeController::class, 'destroy'])->name('pieces.destroy');
     Route::get('/espace/demandes', [StaffController::class, 'index'])->name('staff.demandes');
 

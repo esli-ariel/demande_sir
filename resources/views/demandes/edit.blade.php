@@ -118,7 +118,7 @@
                         @foreach($demande->piecesJointes as $piece)
                             <li class="flex items-center justify-between">
 
-                                <a href="{{ asset('storage/' . $piece->chemin_fichier) }}" 
+                                <a href="{{ route('pieces.show', $piece) }}" 
                                    target="_blank" 
                                    class="text-blue-600 underline">
                                     {{ basename($piece->chemin_fichier) }}

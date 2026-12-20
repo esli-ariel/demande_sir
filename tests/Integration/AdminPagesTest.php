@@ -69,7 +69,7 @@ it('marks only the signed-in users notification as read', function () {
 });
 
 it('creates a request without files and saves every attached file', function () {
-    Storage::fake('public');
+    Storage::fake('local');
     $payload = ['structure' => 'Test', 'unite_concernee' => 'Test', 'repere' => 'Test', 'fonction' => 'Test', 'objet_modif' => 'Test', 'motif' => 'Test', 'situation_existante' => 'Test', 'situation_souhaitee' => 'Test'];
     $this->post(route('demandes.store'), $payload)->assertRedirect(route('demandes.index'))->assertSessionHasNoErrors();
     $this->post(route('demandes.store'), $payload + ['pieces_jointes' => [UploadedFile::fake()->create('one.pdf', 10, 'application/pdf'), UploadedFile::fake()->create('two.pdf', 10, 'application/pdf')]])->assertRedirect(route('demandes.index'))->assertSessionHasNoErrors();
