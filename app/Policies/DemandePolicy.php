@@ -120,10 +120,15 @@ class DemandePolicy
         return $user->hasRole('service_technique') && $demande->statut === 'en_cours_traitement';
     }
 
+    public function refuserReception(User $user, Demande $demande): bool
+    {
+        return $user->hasRole('controle_avancee') && in_array($demande->statut, ['terminee_agent','cloturee'], true);
+    }
+
     public function receptionner(User $user, Demande $demande): bool
     {
         return $user->hasRole('demandeur') && $user->id === $demande->user_id
-            && in_array($demande->statut, ['terminee_agent','cloturee'], true);
+            && $demande->statut === 'cloturee'; // contrôle avancé signs first
     }
 
     /**

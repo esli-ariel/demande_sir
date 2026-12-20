@@ -29,6 +29,7 @@ final class DmaVisa
         'control_final'=>['controle_avancee','accord','cloturer'],
         'work_start'=>['service_technique','accord','traiter'],
         'work_finish'=>['service_technique','accord','terminerTravaux'],
+        'control_reception_refuse'=>['controle_avancee','refus','refuserReception'],
         'requester_receipt'=>['demandeur','accord','receptionner'],
     ];
 

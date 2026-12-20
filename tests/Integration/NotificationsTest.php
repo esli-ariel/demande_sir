@@ -69,9 +69,10 @@ it('invites the owner to close after work and informs teams when the owner confi
     $demande=($this->makeDemande)(['statut'=>'en_cours_traitement','date_debut'=>'2026-11-10']);
     $this->actingAs($service)->post(route('travaux.terminer',$demande),['password'=>'test-password','visa_confirmation'=>1,'visa'=>'Visa','date_fin'=>'2026-11-11','travaux_realises'=>'Modification terminée'])->assertSessionHasNoErrors();
     expect($control->notifications()->count())->toBe(1)->and($reception->notifications()->count())->toBe(1)->and($this->owner->notifications()->count())->toBe(1);
+    $this->actingAs($control)->post(route('demandes.cloturer',$demande),['password'=>'test-password','visa_confirmation'=>1,'analyse'=>'Conforme'])->assertSessionHasNoErrors();
     $this->actingAs($this->owner)->post(route('demandes.receptionner',$demande),['password'=>'test-password','visa_demandeur'=>'Visa','confirmation_reception'=>1])->assertSessionHasNoErrors();
-    expect($this->owner->notifications()->count())->toBe(1)->and($control->notifications()->count())->toBe(2)->and($reception->notifications()->count())->toBe(2)->and($service->notifications()->count())->toBe(1);
-    expect($this->owner->notifications()->first()->data['message'])->toBe('Confirmez la réception pour clôturer votre DMA');
+    expect($this->owner->notifications()->count())->toBe(2)->and($control->notifications()->count())->toBe(2)->and($reception->notifications()->count())->toBe(3)->and($service->notifications()->count())->toBe(1);
+    expect($this->owner->notifications->pluck('data.message'))->toContain('Confirmez la réception pour clôturer votre DMA');
     expect($service->notifications()->first()->data['statut'])->toBe('cloturee_receptionnee');
 });
 

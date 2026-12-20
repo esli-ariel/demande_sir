@@ -14,7 +14,7 @@ final class DmaNotifications
     {
         $recipients = collect();
         if ($demande->user) {
-            $title = in_array($demande->statut,['terminee_agent','cloturee'],true)
+            $title = $demande->statut === 'cloturee'
                 ? 'Confirmez la réception pour clôturer votre DMA' : 'Mise à jour de votre DMA';
             $recipients->put($demande->user->id, ['user'=>$demande->user, 'title'=>$title]);
         }
@@ -27,6 +27,8 @@ final class DmaNotifications
             'terminee_agent' => ['reception', 'controle_avancee'],
             'cloturee' => ['reception'],
             'cloturee_receptionnee' => ['reception','service_technique','controle_avancee'],
+            // Only a refused reception sends work back; a normal start needs no alert.
+            'en_cours_traitement' => $actor?->hasRole('controle_avancee') ? ['service_technique'] : [],
             default => [],
         };
         $users = User::whereHas('roles', fn ($query) => $query->whereIn('name', $roles))->get();
@@ -36,7 +38,7 @@ final class DmaNotifications
             }
             $title = match (true) {
                 $demande->statut === 'cloturee_receptionnee' => 'Une DMA a été clôturée par son demandeur',
-                in_array($demande->statut,['terminee_agent','cloturee'],true) && $user->hasRole('reception') => 'Une DMA attend la réception de son demandeur',
+                $demande->statut === 'cloturee' && $user->hasRole('reception') => 'Une DMA attend la réception de son demandeur',
                 $demande->statut === 'validee_exploitation' && $user->hasRole('chef_structure') && ! $user->hasRole('dts') => 'Une DMA entre dans votre suivi',
                 default => 'Une DMA attend votre intervention',
             };

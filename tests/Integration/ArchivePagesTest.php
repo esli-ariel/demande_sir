@@ -121,7 +121,7 @@ it('records the final reception timestamp once and immediately exposes the close
     Role::firstOrCreate(['name'=>'reception','guard_name'=>'web']);
     $reception=User::create(['name'=>'Réception','prenom'=>'Test','email'=>'archive-reception@example.invalid','password'=>'test-password']);
     $reception->assignRole('reception');
-    $demande=($this->makeDemande)(['statut'=>'terminee_agent','closed_at'=>null]);
+    $demande=($this->makeDemande)(['statut'=>'cloturee','closed_at'=>null]);
     $this->travelTo(\Carbon\Carbon::parse('2026-11-11 15:20:30'));
     $this->actingAs($this->owner)->post(route('demandes.receptionner',$demande),['password'=>'test-password','visa_demandeur'=>'Visa final','confirmation_reception'=>1])->assertSessionHasNoErrors()->assertRedirect();
     expect($demande->fresh()->closed_at->format('Y-m-d H:i:s'))->toBe('2026-11-11 15:20:30');

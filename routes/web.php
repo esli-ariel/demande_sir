@@ -82,6 +82,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/demandes/{demande}/valider-controle', [WorkflowController::class, 'validerControle'])->name('demandes.valider_controle');
         Route::post('/demandes/{demande}/rejeter-controle', [WorkflowController::class, 'rejeterControle'])->name('demandes.rejeter_controle');
         Route::post('/demandes/{demande}/cloturer', [WorkflowController::class, 'cloturer'])->name('demandes.cloturer');
+        Route::post('/demandes/{demande}/refuser-reception', [WorkflowController::class, 'refuserReception'])->name('demandes.refuser_reception');
         Route::post('/demandes/{demande}/cloture-controle', [WorkflowController::class, 'cloturer'])->name('demande.cloture.controle');
     });
 

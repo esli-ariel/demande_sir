@@ -7,8 +7,8 @@
         @endcan
     @endif
     @if($staffRole === 'controle_avancee')
-        @can('cloturer', $demande)
-        <section class="admin-panel requester-next-action"><div class="admin-panel-heading"><h2>Vérification des travaux</h2></div><form class="admin-form" method="POST" action="{{ route('demandes.cloturer', $demande) }}">@csrf<div class="admin-form-grid"><x-visa-confirmation id="control-visa" role="controle_avancee" /><div><label for="control-analysis">Analyse finale</label><textarea id="control-analysis" name="analyse" rows="3" maxlength="5000" required>{{ old('analyse') }}</textarea></div></div><div class="admin-form-actions"><button class="admin-button admin-button-primary">Transmettre au demandeur</button></div></form></section>
+        @can('refuserReception', $demande)
+        <section class="admin-panel requester-next-action"><div class="admin-panel-heading"><h2>Vérification des travaux</h2></div><form class="admin-form" method="POST" action="{{ route('demandes.cloturer', $demande) }}">@csrf<div class="admin-form-grid"><x-visa-confirmation id="control-visa" role="controle_avancee" /><div><label for="control-analysis">Analyse finale</label><textarea id="control-analysis" name="analyse" rows="3" maxlength="5000" required>{{ old('analyse') }}</textarea></div></div><div class="admin-form-actions">@can('cloturer', $demande)<button class="admin-button admin-button-primary">Accepter et transmettre au demandeur</button>@endcan<button class="admin-button staff-button-danger" formaction="{{ route('demandes.refuser_reception', $demande) }}" onclick="return confirm('Refuser la réception et renvoyer les travaux au service technique ?')">Refuser la réception</button></div></form></section>
         @endcan
     @endif
 @endif

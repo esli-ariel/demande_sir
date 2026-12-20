@@ -151,7 +151,7 @@ it('requires a control refusal reason and preserves existing DMA numbers', funct
 it('checks completed works without bypassing final reception', function () {
     Role::firstOrCreate(['name'=>'controle_avancee','guard_name'=>'web']);$this->staff->syncRoles(['controle_avancee']);$this->staff->unsetRelation('roles');
     $demande=($this->makeDemande)(['statut'=>'terminee_agent']);
-    $this->get(route('demandes.show',$demande))->assertOk()->assertSee('Transmettre au demandeur');
+    $this->get(route('demandes.show',$demande))->assertOk()->assertSee('Accepter et transmettre au demandeur')->assertSee('Refuser la réception');
     $this->post(route('demandes.cloturer',$demande),['password'=>'test-password','visa_confirmation'=>1,'visa'=>'Test'])->assertSessionHasErrors('analyse');
     $this->post(route('demandes.cloturer',$demande),['password'=>'test-password','visa_confirmation'=>1,'visa'=>'Test','analyse'=>'Travaux conformes'])->assertSessionHasNoErrors();
     expect($demande->fresh()->statut)->toBe('cloturee')->and(DB::table('demandes_validations')->where('commentaire','Travaux conformes')->count())->toBe(1);
@@ -226,7 +226,8 @@ it('carries one DMA through the entire approval work and final reception circuit
     $this->actingAs($accounts['service_technique'])->post(route('demandes.traiter_agent',$demande),['password'=>'test-password','visa_confirmation'=>1,'visa'=>'Circuit','date_debut'=>'2026-11-10'])->assertSessionHasNoErrors();
     $this->post(route('travaux.terminer',$demande),['password'=>'test-password','visa_confirmation'=>1,'visa'=>'Circuit','date_fin'=>'2026-11-11','travaux_realises'=>'Modification du circuit'])->assertSessionHasNoErrors();
     expect($demande->fresh()->statut)->toBe('terminee_agent');
+    $this->actingAs($accounts['controle_avancee'])->post(route('demandes.cloturer',$demande),['password'=>'test-password','visa_confirmation'=>1,'analyse'=>'Circuit conforme'])->assertSessionHasNoErrors();
     $this->actingAs($this->owner)->post(route('demandes.receptionner',$demande),['password'=>'test-password','visa_demandeur'=>'Circuit','confirmation_reception'=>1,'commentaire'=>'Conforme'])->assertSessionHasNoErrors();
-    expect($demande->fresh()->statut)->toBe('cloturee_receptionnee')->and(DB::table('demandes_validations')->where('demande_id',$demande->id)->count())->toBe(7);
+    expect($demande->fresh()->statut)->toBe('cloturee_receptionnee')->and(DB::table('demandes_validations')->where('demande_id',$demande->id)->count())->toBe(8);
     $this->actingAs($this->owner)->get(route('demandes.show',$demande))->assertOk()->assertSee('Clôturée et réceptionnée')->assertSee('Modification du circuit');
 });

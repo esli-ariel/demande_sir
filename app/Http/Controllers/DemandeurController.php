@@ -18,7 +18,7 @@ class DemandeurController extends Controller
         $query = $request->user()->demandes();
         $summary = DmaStatus::summary((clone $query)->selectRaw('statut, COUNT(*) as total')->groupBy('statut')->pluck('total', 'statut')->all());
         $total = array_sum($summary);
-        $receipts = (int) ((clone $query)->whereIn('statut', ['terminee_agent','cloturee'])->count());
+        $receipts = (int) ((clone $query)->where('statut', 'cloturee')->count());
         $active = $summary['validation'] + $summary['travaux'] + $summary['reception'];
         $demandes = (clone $query)->latest()->orderByDesc('id')->take(5)->get();
 
@@ -44,7 +44,7 @@ class DemandeurController extends Controller
     {
         $request->validate(['page'=>'nullable|integer|min:1|max:100000']);
         abort_unless($request->user()?->hasRole('demandeur'), 403);
-        $demandes = $request->user()->demandes()->whereIn('statut', ['terminee_agent','cloturee'])->latest()->orderByDesc('id')->paginate(10);
+        $demandes = $request->user()->demandes()->where('statut', 'cloturee')->latest()->orderByDesc('id')->paginate(10);
 
         return view('demandeur.receptions', compact('demandes'));
     }

@@ -38,6 +38,7 @@ class WorkflowController extends Controller
                 'validerDts' => $decision === 'accord' ? 'dts_approve' : 'dts_refuse',
                 'validerControle' => $decision === 'accord' ? 'control_approve' : 'control_refuse',
                 'cloturer' => 'control_final',
+                'refuserReception' => 'control_reception_refuse',
             };
             // Determine the optional specialist stage under the dossier lock.
             if ($ability === 'validerDts' && $decision === 'accord') {
@@ -158,10 +159,19 @@ class WorkflowController extends Controller
             $locked->update($updates);
             app(\App\Services\DmaNotifications::class)->transition($locked,$actor,$data['travaux_realises'] ?? null);
         });
-        return back()->with('success', $finish ? 'Travaux terminés. Le demandeur peut réceptionner et clôturer sa DMA.' : 'Travaux démarrés.');
+        return back()->with('success', $finish ? 'Travaux terminés. Le contrôle avancé doit les vérifier avant la réception du demandeur.' : 'Travaux démarrés.');
     }
 
     // ===================== RÉCEPTION =====================
+    public function refuserReception(Request $request, Demande $demande)
+    {
+        Gate::authorize('refuserReception', $demande);
+        $validated = $request->validate(['analyse'=>'required|string|max:5000']);
+        $request->merge(['commentaire'=>$validated['analyse']]);
+        $this->decide($request, $demande, 'refuserReception', 'controle_avancee', 'refus', 'en_cours_traitement');
+        return back()->with('success','Réception refusée. Le dossier retourne au service technique.');
+    }
+
     public function cloturerReception(Request $request, Demande $demande)
     {
         abort(403, 'La clôture définitive appartient au demandeur propriétaire, depuis Mes réceptions.');
