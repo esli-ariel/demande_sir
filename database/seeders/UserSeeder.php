@@ -23,7 +23,7 @@ class UserSeeder extends Seeder
             [
                 'name' => 'Super Admin',
                 'prenom' => 'Admin',
-                'password' => Hash::make('password123'), 
+                'password' => Hash::make(env('SEED_PASSWORD') ?: \Illuminate\Support\Str::random(32)), 
             ]
         );
 
@@ -36,7 +36,7 @@ class UserSeeder extends Seeder
             [
                 'name' => 'dts Test',
                 'prenom' => 'dts',
-                'password' => Hash::make('password123'),
+                'password' => Hash::make(env('SEED_PASSWORD') ?: \Illuminate\Support\Str::random(32)),
             ]
         );
         $dts->assignRole('dts');
@@ -47,7 +47,7 @@ class UserSeeder extends Seeder
             [
                 'name' => 'Service Technique Test',
                 'prenom' => 'Service',
-                'password' => Hash::make('password123'),
+                'password' => Hash::make(env('SEED_PASSWORD') ?: \Illuminate\Support\Str::random(32)),
             ]
         );
         $service->assignRole('service_technique');
@@ -58,7 +58,7 @@ class UserSeeder extends Seeder
             [
                 'name' => 'Demandeur Test',
                 'prenom' => 'Demandeur',
-                'password' => Hash::make('password123'),
+                'password' => Hash::make(env('SEED_PASSWORD') ?: \Illuminate\Support\Str::random(32)),
             ]
         );
         $demandeur->assignRole('demandeur');
@@ -69,7 +69,7 @@ class UserSeeder extends Seeder
         ['email' => 'responsable@example.com'],
         ['name' => 'Responsable Exploitation',
             'prenom' => 'Responsable exploitation',
-        'password' => Hash::make('password123')
+        'password' => Hash::make(env('SEED_PASSWORD') ?: \Illuminate\Support\Str::random(32))
         ]
     );
     $responsable->assignRole('exploitant');
@@ -80,7 +80,7 @@ class UserSeeder extends Seeder
         ['email' => 'structure@example.com'],
         ['name' => 'structure_specialisee',
             'prenom' => 'structure_specialisee',
-            'password' => Hash::make('password123')
+            'password' => Hash::make(env('SEED_PASSWORD') ?: \Illuminate\Support\Str::random(32))
         ]
     );
     $structure_specialisee->assignRole('structure_specialisee');
@@ -90,7 +90,7 @@ class UserSeeder extends Seeder
         ['email' => 'controle_avancee@example.com'],
         ['name' => 'controle_avancee',
             'prenom' => 'controle_avancee',
-        'password' => Hash::make('password123')
+        'password' => Hash::make(env('SEED_PASSWORD') ?: \Illuminate\Support\Str::random(32))
         ]
     );
     $controle_avancee->assignRole('controle_avancee');
@@ -100,7 +100,7 @@ class UserSeeder extends Seeder
         ['email' => 'chef@example.com'],
         ['name' => 'chef_structure',
             'prenom' => 'chef_structure',
-        'password' => Hash::make('password123')
+        'password' => Hash::make(env('SEED_PASSWORD') ?: \Illuminate\Support\Str::random(32))
         ]
     );
     $chef_structure->assignRole('chef_structure');

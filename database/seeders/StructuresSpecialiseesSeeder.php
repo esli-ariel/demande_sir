@@ -59,7 +59,7 @@ class StructuresSpecialiseesSeeder extends Seeder
                 [
                     'name' => $structure['nom'],
                     'prenom' => $structure['prenom'],
-                    'password' => bcrypt('password123')
+                    'password' => bcrypt(env('SEED_PASSWORD') ?: \Illuminate\Support\Str::random(32))
                 ]
             );
 
