@@ -52,6 +52,14 @@ return [
 
     'channels' => [
 
+        // Sign-ins and account changes. Never pass a password to this channel.
+        'security' => [
+            'driver' => env('SECURITY_LOG_DRIVER', 'daily'),
+            'handler' => \Monolog\Handler\NullHandler::class,
+            'path' => storage_path('logs/security.log'),
+            'days' => 90,
+        ],
+
         'stack' => [
             'driver' => 'stack',
             'channels' => explode(',', (string) env('LOG_STACK', 'single')),

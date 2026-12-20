@@ -10,6 +10,7 @@ final class UserAccountStatus
 {
     public function deactivate(User $user, User $actor): void
     {
+        \Illuminate\Support\Facades\Log::channel('security')->info('account_deactivation_requested', ['user_id' => $user->id, 'by' => $actor->id]);
         DB::transaction(function () use ($user, $actor) {
             $locked = User::lockForUpdate()->findOrFail($user->id);
             if ($locked->is($actor) && $locked->hasRole('admin')) {
@@ -29,6 +30,7 @@ final class UserAccountStatus
 
     public function reactivate(User $user): void
     {
+        \Illuminate\Support\Facades\Log::channel('security')->info('account_reactivated', ['user_id' => $user->id, 'by' => auth()->id()]);
         DB::transaction(function () use ($user) {
             User::lockForUpdate()->findOrFail($user->id)->forceFill(['deactivated_at' => null, 'remember_token' => null])->save();
         });

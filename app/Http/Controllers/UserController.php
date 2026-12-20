@@ -33,10 +33,11 @@ class UserController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate($this->rules());
-        DB::transaction(function () use ($validated) {
+        DB::transaction(function () use ($validated, $request) {
             $user = User::create(collect($validated)->only(['name', 'prenom', 'email', 'password'])->all());
             $user->assignRole($validated['role']);
             if ($validated['role'] === 'structure_specialisee') $user->structuresSpecialisees()->sync($validated['structure_ids']);
+            \Illuminate\Support\Facades\Log::channel('security')->info('account_created', ['user_id' => $user->id, 'role' => $validated['role'], 'by' => $request->user()->id]);
         });
 
         return redirect()->route('users.index')->with('success', 'Utilisateur créé avec succès.');
@@ -53,6 +54,7 @@ class UserController extends Controller
         if ($request->user()->is($user) && $validated['role'] !== 'admin') {
             return back()->withErrors(['role' => 'Conservez votre rôle administrateur pour garder accès à cet espace.'])->withInput();
         }
+        \Illuminate\Support\Facades\Log::channel('security')->info('account_updated', ['user_id' => $user->id, 'role' => $validated['role'], 'by' => $request->user()->id]);
         DB::transaction(function () use ($validated, $user) {
             $user->update(collect($validated)->only(['name', 'prenom', 'email'])->all());
             $user->syncRoles([$validated['role']]);
