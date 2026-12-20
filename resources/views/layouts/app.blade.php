@@ -26,8 +26,7 @@
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans antialiased
-                bg-[url('public/images/Raffinerie-SIR.jpeg')] bg-center bg-no-repeat bg-fixed bg-contain ">
+    <body class="font-sans antialiased">
         <div class="min-h-screen pt-16 bg-gray-100 ">
             @include('layouts.navigation')
 
